@@ -10,7 +10,7 @@ sudo apt install -y build-essential dkms linux-headers-$(uname -r) ubuntu-driver
 sudo ubuntu-drivers devices
 
 # 2. Install NVIDIA drivers:
-sudo apt install -y nvidia-driver-570
+sudo apt install -y nvidia-driver-580
 
 # Reboot your system after installation
  sudo reboot
