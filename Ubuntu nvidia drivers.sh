@@ -1,15 +1,12 @@
 # NVIDIA drivers and the CUDA Toolkit installation on Ubuntu 24.04
 
 # 1. Prepare your system - Update your Ubuntu installation
-sudo apt update
-sudo apt upgrade -y
-sudo apt autoremove -y
+sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y
 
 # Install necessary packages. 
-sudo apt install -y dkms linux-headers-$(uname -r) build-essential
+sudo apt install -y build-essential dkms linux-headers-$(uname -r) ubuntu-drivers-common
 
 # List the recommended NVIDIA drivers
-sudo apt install ubuntu-drivers-common
 sudo ubuntu-drivers devices
 
 # 2. Install NVIDIA drivers:
