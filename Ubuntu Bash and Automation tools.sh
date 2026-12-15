@@ -164,9 +164,12 @@ echo "Hello from Netcat" | nc 192.168.1.100 12345
 # -p <port> Specify the local source port for outgoing connections (cannot be combined with -l in OpenBSD nc).
 
 # Checking local IP address
+hostname -I
 ip addr show
-# or
 ifconfig
+
+# Checking public IP address
+curl ifconfig.me
 
 # In order to get a list of all TCP and UDP network services up-and-running by default in linux
 ss -tulpn
