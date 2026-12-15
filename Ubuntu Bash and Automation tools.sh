@@ -11,6 +11,17 @@ cat /etc/*-release
 # Get kernel-release
 uname -r
 
+# Whereis - locate the binary, source, and manual page files for a command
+
+# Shows only the first executable file that will be run
+which python3
+
+# Shows all python3 files in $PATH
+which -a python3
+
+# Shows the binary file and the location of the man documentation
+whereis python3
+
 # Show bash history
 history
 
