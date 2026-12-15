@@ -136,13 +136,34 @@ scp -r username@hostname:/path/from/remote .
 # if custom port is needed (besides port 22) use -P PortNumber
 # . - it means current working directory
 
-# Check if a remote port is open
-telnet google.com 80
+# Netcat (nc) is used for establishing connections, listening on ports, 
+# and reading/writing raw data across network connections over TCP and UDP.
 
-# Command to query DNS information
-dig google.com
+# # Check whether TCP port 80 is open, similar to ping:
+nc -zvn google.com 80
+nc -zv google.com 80 443
 
-# Checking IP address
+# Listen for incoming TCP connections
+nc -lv 12345
+
+# Listen for incoming UDP packets
+nc -luv 12345
+
+# Send a message to a remote host
+echo "Hello from Netcat" | nc 192.168.1.100 12345
+
+# Options:
+# -l        Listen for an incoming connection instead of initiating one.
+# -z        Zero-I/O mode: scan for listening services without sending data.
+# -v        Verbose mode: print detailed connection information.
+# -n        Numeric-only: skip DNS resolution (expect raw IP addresses).
+# -u        Use UDP instead of the default TCP.
+# -w <sec>  Set a timeout (in seconds) for connections and idle reads.
+# -k        Keep listening for new connections after a client disconnects (requires -l).
+# -N        Close the network socket after EOF on stdin (OpenBSD netcat).
+# -p <port> Specify the local source port for outgoing connections (cannot be combined with -l in OpenBSD nc).
+
+# Checking local IP address
 ip addr show
 # or
 ifconfig
