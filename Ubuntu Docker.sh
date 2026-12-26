@@ -35,6 +35,9 @@ docker run hello-world
 # Log in to Docker Hub
 docker login
 
+# Install Docker Compose
+sudo apt install docker-compose
+
 # Docker uninstall
 sudo systemctl stop docker
 
