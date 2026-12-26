@@ -25,6 +25,8 @@
 su - username - Log in as a different user
 exit - Return to the original user
 
+$PWD - Your current location, e.g. echo $PWD, echo $OLDPWD
+
 # Top 50 Linux Commands
 sudo shutdown now - Shut down the system
 sudo reboot - Reboot the system
